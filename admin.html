@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>后台管理 | 罗俊濠 · 潮汐档案</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f2ecdf">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <noscript><style>#gate{display:none!important}.adm-noscript{display:block}</style></noscript>
+</head>
+<body class="adm">
+
+  <header class="adm-top">
+    <a class="adm-brand" href="index.html" title="回到网站首页">
+      <span class="adm-brand-mark" id="adm-brand-mark">LJH</span>
+      <span class="adm-brand-txt"><b>潮汐档案 · 后台管理</b><small>TIDE LOG / CONTROL ROOM</small></span>
+    </a>
+    <div class="adm-top-mid">
+      <span class="adm-pill is-clean" id="save-pill">读取中…</span>
+      <span class="adm-saved" id="saved-at"></span>
+    </div>
+    <div class="adm-top-actions">
+      <button class="adm-btn adm-btn--ghost" type="button" id="btn-back">← 返回上一页</button>
+      <a class="adm-btn adm-btn--ghost" href="index.html" target="_blank" rel="noopener">查看网站 ↗</a>
+      <button class="adm-btn adm-btn--primary" type="button" id="btn-publish-top" hidden>发布到 GitHub</button>
+    </div>
+  </header>
+
+  <p class="adm-noscript">后台管理需要开启 JavaScript 才能使用。</p>
+
+  <!-- 本机口令 -->
+  <section class="adm-gate" id="gate" hidden aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="gate-stripe" aria-hidden="true"></div>
+      <div class="gate-badge">ADMIN / LOCAL PASSCODE</div>
+      <h1 id="gate-title">进入后台管理</h1>
+      <p class="gate-desc" id="gate-desc"></p>
+      <form id="gate-form" novalidate>
+        <label class="adm-label" for="gate-pass" id="gate-pass-label">本机管理口令</label>
+        <input class="adm-in" id="gate-pass" type="password" autocomplete="current-password" placeholder="输入口令" maxlength="64">
+        <div id="gate-confirm-wrap" hidden>
+          <label class="adm-label" for="gate-pass2">再输入一次</label>
+          <input class="adm-in" id="gate-pass2" type="password" autocomplete="new-password" placeholder="确认口令" maxlength="64">
+        </div>
+        <p class="gate-err" id="gate-err" role="alert"></p>
+        <button class="adm-btn adm-btn--primary adm-btn--wide" type="submit" id="gate-submit">进入后台</button>
+      </form>
+      <div class="gate-foot">
+        <a href="index.html" class="gate-link">← 返回网站首页</a>
+        <button class="adm-linkbtn" type="button" id="gate-forgot" hidden>忘记口令？清除本机口令</button>
+      </div>
+      <p class="gate-note">口令只保存在这台设备的浏览器里，用来挡住随手打开的人，<b>不是服务器登录</b>。真正能修改线上内容的，是「发布设置」里的 GitHub 令牌；令牌也只保存在你自己的浏览器里。</p>
+    </div>
+  </section>
+
+  <!-- 后台主体 -->
+  <div class="adm-shell" id="shell" hidden>
+    <aside class="adm-side" aria-label="后台板块导航">
+      <div class="adm-side-label">内容板块</div>
+      <nav class="adm-nav" id="adm-nav"></nav>
+      <div class="adm-side-foot">
+        <p>改动会先存在这台设备的浏览器里；确认无误后，到「发布设置」发布到 GitHub，访客才能看到新内容。</p>
+        <button class="adm-linkbtn" type="button" id="btn-logout">退出管理</button>
+      </div>
+    </aside>
+
+    <main class="adm-main" id="adm-main" tabindex="-1">
+      <div class="adm-view-head" id="view-head"></div>
+      <div class="adm-view" id="view-body"></div>
+    </main>
+  </div>
+
+  <div class="adm-toast" id="adm-toast" role="status" aria-live="polite"></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <script src="assets/data/content.js" defer></script>
+  <script src="assets/js/content-runtime.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>
